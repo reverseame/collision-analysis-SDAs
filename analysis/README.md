@@ -58,6 +58,48 @@ Pairs: the same module in the Standard and Datacenter editions of the same build
 
 Raw, the non-identical pages are mostly code (`PAGE_EXECUTE_READ`) with absolute addresses relocated by ASLR (51.7% of the 32-bit pairs and 8.9% of the 64-bit pairs differ), and ssdeep and sdhash give 0 between them. With SUM, 33,992 non-identical pairs (2%) remain: medians ssdeep 72, TLSH 92 and sdhash 72 (sdhash comparable in 66%).
 
+### `dereloc_validation.py`: derelocation method by method and drift between builds
+
+Added for the COSE revision (reviewer requests on derelocation and on builds). It reads the three E0
+indexes and, for the linear-sweep sample, the corpus ZIPs. Outputs in `results/`: `dereloc_coverage.csv`,
+`dereloc_methods.csv`, `dereloc_linear.csv`, `crossbuild_modules.csv` and `crossbuild_thresholds.csv`;
+`crossbuild_pairs.parquet` is in `../artifacts/analysis/dereloc-validation/`.
+
+```bash
+docker run --rm --cpus 12 --user "$(id -u):$(id -g)" \
+  -v /mnt/DATASETS/modules-Windows:/data/modules-Windows:ro -v /var/tmp/sda-work:/work sda-preservation \
+  sh -c "cd /work/code/analysis && python dereloc_validation.py /work/e0 /work/e0-sum-best \
+    /work/e0-heuristic /data/modules-Windows /work/analysis/dereloc-validation 12 300"
+```
+
+- SUM status: 88.9% of the 39,002 captures (84.5% of the pages) use `guide`, the rest `linear`. In the
+  E1 pairs, 12,891 of 14,365 module pairs use `guide`, and both captures always share the status.
+- E1 pairs by status: `guide` repairs 92.2% of the pairs that differ raw (32-bit 96.3%, 64-bit 77.0%).
+  `linear` modules are 99.6% identical raw and 100% with SUM. The heuristic repairs 49.2% and, in 32-bit
+  `linear` modules, leaves 39.7% of the pairs different although only 0.5% differ raw.
+- Same modules, `guide` vs linear sweep: 300 module pairs per architecture with `.reloc` (seed `20261216`,
+  timeout 900 s per pair, 26 engine failures). Identical pages over 574 pairs (59,955 page pairs): raw 69.7%,
+  guide 97.4%, linear 86.5%, heuristic 80.9% (32-bit 38.3/97.1/76.8/55.9, 64-bit 91.0/97.7/93.1/97.9).
+- Between builds (sum-best, same module and architecture, same edition between Server releases, same page
+  count): 470,010 page pairs in 7,452 module pairs, 50.9% identical. Over all transitions τ95 is 0 for
+  ssdeep and sdhash and 220 for TLSH; only Windows 8.1 → Server 2012 R2 (build 9600) gives 46 / 67 / 55.
+
+### `dereloc_residual.py`: where the pairs that SUM leaves different differ
+
+Derelocates again both captures of the 33,992 non-identical E1 pairs (11,940 module pairs) and assigns each
+differing byte to its PE section and to the Import Address Table. Outputs: `results/dereloc_residual_summary.csv`
+and `../artifacts/analysis/dereloc-validation/dereloc_residual_pages.csv`.
+
+```bash
+docker run --rm --cpus 4 --user "$(id -u):$(id -g)" \
+  -v /mnt/DATASETS/modules-Windows:/data/modules-Windows:ro -v /var/tmp/sda-work:/work sda-preservation \
+  sh -c "cd /work/code/analysis && python dereloc_residual.py /work/e0-sum-best /data/modules-Windows \
+    /work/analysis/dereloc-validation 4"
+```
+
+60.5% of the pairs are in writable data (median 23 differing bytes), 39.3% in read-only data (99.9% of
+them differ only inside the IAT) and 51 pairs (0.2%) in executable sections.
+
 ## `preservation_margin.py pages`: E3, per-page preservation margin
 
 Sample stratified by architecture and operating system from the `sum-best` index. It rebuilds each
@@ -402,6 +444,24 @@ Full tables: [`results/e7_policies.csv`](results/e7_policies.csv),
 [`results/e7_rules.csv`](results/e7_rules.csv) and
 [`results/e7_combined.csv`](results/e7_combined.csv).
 
+
+### `comparability.py`: origin of non-comparable pairs and fail-open / fail-closed results
+
+Added for the COSE revision. A pair is non-comparable when TLSH has no digest (`-`) or sdhash has fewer than
+16 features. The script checks whether the unmodified reference page is already non-comparable (TLSH is
+recomputed on the pool bytes, so it needs the restricted `pool.parquet`) and reports the payload writes
+into null runs (paper Table 4) and the E6 chains with non-comparable pages rejected or accepted. Outputs:
+`results/comparability_sources.csv`, `results/comparability_null_runs.csv`, `results/comparability_chains.csv`.
+
+```bash
+python comparability.py /work/analysis/e3-pages/pool.parquet /work/analysis/e3-pages/trials \
+  /work/analysis/e6-chains/trials results
+```
+
+The reference page explains 96.5% (TLSH) and 97.1% (sdhash) of the non-comparable E3 pairs and all of them
+for the payload into null runs and for the E6 pages. Fail-open sdhash accepts all 99 PoC chains at page
+starts, 6 of 92 in code caves and 1 of 4 82-page chains, against 12, 2 and 0 with fail-closed handling.
+The single-SDA policies of `e7_policies.csv` already contain both variants (`missing` = `open`/`closed`).
 
 ## E8: generalization to full PE files
 

@@ -1,0 +1,60 @@
+E1 module pairs: 14365
+   scope architecture status  modules  modules_%   pages  pages_%
+  corpus      32-bits  guide    14266       88.5 1494628     83.7
+  corpus      32-bits linear     1862       11.5  290166     16.3
+  corpus      64-bits  guide    20416       89.3 2417984     85.0
+  corpus      64-bits linear     2458       10.7  426507     15.0
+  corpus          all  guide    34682       88.9 3912612     84.5
+  corpus          all linear     4320       11.1  716673     15.5
+E1 pairs      32-bits  guide    10666       89.5 1164548     87.2
+E1 pairs      32-bits linear     1254       10.5  170782     12.8
+E1 pairs      64-bits  guide    15116       89.9 1821634     87.3
+E1 pairs      64-bits linear     1694       10.1  264746     12.7
+E1 pairs          all  guide    25782       89.7 2986182     87.3
+E1 pairs          all linear     2948       10.3  435528     12.7
+page pairs with different SUM status on each side: 0
+status architecture  module_pairs  page_pairs  raw_differ  identical_raw_%  identical_sum_%  identical_heuristic_%  repaired_sum_%  repaired_heuristic_%  sum_not_heuristic  heuristic_not_sum
+   all          all         14365     1710855      437441             74.4             98.0                   80.4            92.2                  49.2             302502               1743
+ guide          all         12891     1493091      436650             70.8             97.7                   79.9            92.2                  49.1             268607               1743
+linear          all          1474      217764         791             99.6            100.0                   84.4           100.0                  96.7              33895                  0
+ guide      32-bits          5333      582274      344653             40.8             97.8                   51.9            96.3                  41.4             267844                446
+ guide      64-bits          7558      910817       91997             89.9             97.7                   97.7            77.0                  78.2                763               1297
+linear      32-bits           627       85391         459             99.5            100.0                   60.3           100.0                  94.3              33895                  0
+linear      64-bits           847      132373         332             99.7            100.0                  100.0           100.0                 100.0                  0                  0
+                   transition  module_pairs  same_page_count  same_page_count_%
+             Windows 7 -> 8.1          2964              489               16.5
+Windows 8.1 -> Server 2012 R2          4092             2093               51.1
+       Server 2012 R2 -> 2016          6327             1225               19.4
+          Server 2016 -> 2019          9270             3645               39.3
+                   transition  page_pairs  identical_% algorithm  comparable  median  tau_95  tau_99
+             Windows 7 -> 8.1       93147         12.0    ssdeep       93147    97.0     0.0     0.0
+             Windows 7 -> 8.1       93147         12.0      tlsh       92039     4.0   144.0   270.0
+             Windows 7 -> 8.1       93147         12.0    sdhash       90009   100.0     0.0     0.0
+Windows 8.1 -> Server 2012 R2      190960         92.0    ssdeep      190960   100.0    46.0     0.0
+Windows 8.1 -> Server 2012 R2      190960         92.0      tlsh      184257     0.0    67.0   209.0
+Windows 8.1 -> Server 2012 R2      190960         92.0    sdhash      172617   100.0    55.0     0.0
+       Server 2012 R2 -> 2016       52870         50.1    ssdeep       52870   100.0     0.0     0.0
+       Server 2012 R2 -> 2016       52870         50.1      tlsh       50559     1.0   296.0   337.0
+       Server 2012 R2 -> 2016       52870         50.1    sdhash       45434   100.0     0.0     0.0
+          Server 2016 -> 2019      133033         19.5    ssdeep      133033    57.0     0.0     0.0
+          Server 2016 -> 2019      133033         19.5      tlsh      121319    55.0   238.0   300.0
+          Server 2016 -> 2019      133033         19.5    sdhash      101523    39.0     0.0     0.0
+                          all      470010         50.9    ssdeep      470010   100.0     0.0     0.0
+                          all      470010         50.9      tlsh      448174     0.0   220.0   298.0
+                          all      470010         50.9    sdhash      409583   100.0     0.0     0.0
+linear sweep: 50/600
+linear sweep: 100/600
+linear sweep: 150/600
+linear sweep: 200/600
+linear sweep: 250/600
+linear sweep: 300/600
+linear sweep: 350/600
+linear sweep: 400/600
+linear sweep: 450/600
+linear sweep: 500/600
+linear sweep: 550/600
+linear sweep: 600/600
+linear sweep status: {'linear': 574, 'error_linear': 26}
+32-bits: 289 module pairs, 24267 page pairs; identical raw 38.3%, guide 97.1%, linear 76.8%, heuristic 55.9%
+64-bits: 285 module pairs, 35688 page pairs; identical raw 91.0%, guide 97.7%, linear 93.1%, heuristic 97.9%
+all: 574 module pairs, 59955 page pairs; identical raw 69.7%, guide 97.4%, linear 86.5%, heuristic 80.9%

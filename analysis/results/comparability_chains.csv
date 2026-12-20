@@ -1,0 +1,13 @@
+payload,placement,algorithm,chains,closed,open
+poc,code_cave,ssdeep,92,0,0
+poc,code_cave,tlsh,92,0,0
+poc,code_cave,sdhash,92,2,6
+poc,prefix,ssdeep,99,0,0
+poc,prefix,tlsh,99,0,2
+poc,prefix,sdhash,99,12,99
+scale,code_cave,ssdeep,2,0,0
+scale,code_cave,tlsh,2,0,0
+scale,code_cave,sdhash,2,0,0
+scale,prefix,ssdeep,2,0,0
+scale,prefix,tlsh,2,0,0
+scale,prefix,sdhash,2,0,1

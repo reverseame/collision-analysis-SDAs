@@ -1,0 +1,25 @@
+residual page pairs: 33992 in 11940 modules
+errors: 0
+architecture           kind  page_pairs  share_%  median_differing_bytes  iat_only_%  any_iat_%
+     32-bits     executable          32      0.2                   193.0        90.6       90.6
+     32-bits read-only data        4871     37.9                   195.0        99.9       99.9
+     32-bits  writable data        7943     61.8                    18.0         0.4        0.4
+     32-bits            all       12846    100.0                    43.0        38.3       38.3
+     64-bits     executable          19      0.1                   291.0       100.0      100.0
+     64-bits read-only data        8492     40.2                   321.0       100.0      100.0
+     64-bits  writable data       12635     59.8                    30.0         0.2        0.3
+     64-bits            all       21146    100.0                    80.0        40.3       40.4
+         all     executable          51      0.2                   252.0        94.1       94.1
+         all read-only data       13363     39.3                   267.0        99.9       99.9
+         all  writable data       20578     60.5                    23.0         0.3        0.3
+         all            all       33992    100.0                    64.0        39.6       39.6
+section
+.data      20439
+.rdata      6813
+.idata      6599
+.text         51
+RT_BSS        32
+.mrdata       31
+.bss          21
+SHARED         3
+.didat         3

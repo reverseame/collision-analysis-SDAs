@@ -12,6 +12,13 @@ authors:
     affiliation: "Aragon Institute of Engineering Research (I3A), Universidad de Zaragoza"
     email: "ricardo@unizar.es"
 repository-code: "https://github.com/reverseame/collision-analysis-SDAs"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25442691"
+    description: "Public Zenodo record: page and PE indexes and container image"
+  - type: doi
+    value: "10.5281/zenodo.25442693"
+    description: "Restricted Zenodo record: files with bytes of Windows binaries and the source database export"
 license: GPL-3.0-only
 keywords:
   - approximate matching

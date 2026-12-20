@@ -51,8 +51,8 @@ What can be re-run depends on the inputs available:
 | Inputs | Re-runnable |
 |---|---|
 | This repository | Inspection and re-aggregation of every result from the stored trial files |
-| + public Zenodo bundle (indexes and image) | Null runs, E1, E2 (`exact_collisions.py`), E8 drift baseline |
-| + restricted Zenodo record | E4, E5 (including `tlsh_position.py`), E6, the PoC replication |
+| + public Zenodo bundle ([10.5281/zenodo.25442691](https://doi.org/10.5281/zenodo.25442691)) | Null runs, E1, E2 (`exact_collisions.py`), E8 drift baseline |
+| + restricted Zenodo record ([10.5281/zenodo.25442693](https://doi.org/10.5281/zenodo.25442693)) | E4, E5 (including `tlsh_position.py`), E6, the PoC replication |
 | + corpus of module captures | E0, E3, E7, `verify_collisions.py` |
 | + PE files and radare2 function listings | E8 mutation experiments and function analysis |
 

@@ -29,7 +29,9 @@ docker run --rm --user "$(id -u):$(id -g)" \
 
 Artifacts that do not fit in git are packed with
 [`build_zenodo_bundle.sh`](build_zenodo_bundle.sh) (run on the experiment host,
-`/var/tmp/sda-work/zenodo`). DOI pending.
+`/var/tmp/sda-work/zenodo`). Public record:
+[10.5281/zenodo.25442691](https://doi.org/10.5281/zenodo.25442691); restricted record:
+[10.5281/zenodo.25442693](https://doi.org/10.5281/zenodo.25442693).
 
 Public record (5.0 GB). These packages contain only digests, SHA-256 values and metadata; no
 bytes of binaries:
