@@ -372,6 +372,20 @@ chain passes τ95 or τ99 for any algorithm.
 The per-architecture breakdown is in
 [`results/e6_chain_summary.csv`](results/e6_chain_summary.csv).
 
+## `policy_subset.py`: E7 policies on payload writes that keep the module intact
+
+The E7 policy table uses all 10,364 E3 payload writes, five of whose seven placements (quarter
+starts and uniform offset) overwrite page content. This script evaluates the same policies on
+the 2,364 payload writes inside a null run (1,600) or a code cave (764), next to the full set.
+Output: `results/e7_policies_in_place.csv` (`all_*` and `in_place_*` columns per level, missing-score
+handling and policy).
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v /var/tmp/sda-work:/work sda-preservation \
+  sh -c "cd /work/code/analysis && python policy_subset.py /work/analysis/e3-pages/trials \
+    /work/analysis/sum-best/e1_thresholds.csv /work/analysis/e7-countermeasures/policies_in_place.csv"
+```
+
 ## `countermeasures.py`: E7, countermeasures and false positives
 
 Evaluates the two countermeasures proposed in the paper with the artifacts already measured.
